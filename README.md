@@ -17,11 +17,10 @@ Update `content/profile.json`, then run `npm run build` and `npm run check`. Str
 
 ## Sources and limits
 
-- `/home/eos/Development/resume-updates/Raja_Roy_Backend_Resume_RoleOS.pdf`: identity, contact links, location, experience, metrics, skills, and education. A copy is linked by the résumé buttons.
-- `/home/eos/Development/job-search-agent/README.md`: current RoleOS functionality. The résumé mentions LangGraph, while this README explicitly excludes it; the portfolio does not claim LangGraph.
-- The local RoleOS Git remote supplies its source link.
+- `dist/assets/Raja_Roy_Resume.pdf`: December 2026 résumé and source for the portfolio summary, experience, skills, and education. Both résumé buttons link to this file.
+- The December 2026 résumé supplies the RoleOS project details. The local RoleOS Git remote supplies its source link.
 
-ChatGPT history was not accessible. Dates and metrics reflect the local résumé and have not been independently verified. No headshot, availability status, response-time promise, contribution counts, or personal articles were invented. An initials avatar replaces the reference portrait; `/notes/` redirects home.
+Dates and metrics reflect the December 2026 résumé. No headshot, availability status, response-time promise, contribution counts, or personal articles were invented. An initials avatar replaces the reference portrait; `/notes/` redirects home.
 
 The résumé's phone number is not repeated on the page; it remains in the downloadable PDF. Production: https://raja-roy-portfolio.vercel.app. Source branch: https://github.com/Rajaxroy/Portfolio-site/tree/raja-roy-portfolio. Vercel deployments currently use direct source uploads; automatic Git deployments are not configured. External project and profile links use destinations supplied by the résumé or local project metadata.
 

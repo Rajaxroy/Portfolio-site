@@ -111,7 +111,7 @@ html = f'''<!doctype html>
   {divider()}
   <section id="education" aria-label="Education">
     {section_heading('The foundation', 'Education', 'An engineering foundation, followed by hands-on work across backend systems and product delivery.')}
-    <article class="sketch-card education-card"><span class="icon-badge yellow">{icon('book')}</span><div><h3>{e(education['degree'])}</h3><p>{e(education['institution'])}</p><p class="job-dates">{e(education['dates'])}<span aria-hidden="true"> · </span>{e(education['grade'])}</p></div></article>
+    <article class="sketch-card education-card"><span class="icon-badge yellow">{icon('book')}</span><div><h3>{e(education['degree'])}</h3><p>{e(education['institution'])}</p><p class="job-dates">{e(education['dates'])}</p></div></article>
   </section>
   {divider()}
   <section id="contact" aria-label="Contact">
