@@ -31,7 +31,7 @@ def pills(items):
 
 
 def section_heading(section, title):
-    return f'<h2 id="{e(section)}-title">{e(title)}<span class="accent" aria-hidden="true">.</span></h2>'
+    return f'<h2 id="{e(section)}-title">{e(title)}</h2>'
 
 
 p = PROFILE
@@ -56,16 +56,15 @@ for i, job in enumerate(p['experience']):
 
 project = p['project']
 education = p['education']
-name_prefix, _, name_end = p['name'].rpartition(' ')
 html = f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0b"><meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light">
   <title>{e(p['name'])} — {e(p['title'])}</title>
   <meta name="description" content="Raja Roy is a backend software engineer in Bengaluru, building APIs, asynchronous workflows, and reliable fintech systems with Python, Go, and TypeScript.">
   <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css"><script src="/assets/app.js" defer></script>
 </head>
 <body id="top">
@@ -73,17 +72,22 @@ html = f'''<!doctype html>
 <header class="site-header"><div class="header-inner"><a class="brand" href="#top"><span class="brand-mark">{e(p['initials'])}</span><span>{e(p['name'])}</span></a><nav aria-label="Primary">{nav}</nav></div></header>
 <main id="main-content" class="container">
   <section id="home" class="hero-section" aria-labelledby="hero-title">
-    <img class="hero-photo" src="/assets/alley.webp" width="1536" height="1024" alt="" fetchpriority="high">
     <div class="hero">
       <p class="eyebrow hero-role">{e(p['title'])}</p>
-      <h1 id="hero-title">{e(name_prefix)} <span class="hero-outline">{e(name_end)}</span><span class="accent" aria-hidden="true">.</span></h1>
+      <h1 id="hero-title">{e(p['name'])}</h1>
       <p class="hero-summary">{e(p['summary'])}</p>
-      <p class="eyebrow hero-meta">{e(p['location'])} <span aria-hidden="true">/</span> Python · Go · TypeScript</p>
-      <div class="hero-actions"><a class="button primary" href="#projects">View my work</a><a class="button" href="{e(p['resume'])}" target="_blank" rel="noopener">View résumé</a></div>
+      <p class="hero-meta">{e(p['location'])} <span aria-hidden="true">·</span> Python, Go and TypeScript</p>
+      <div class="hero-actions"><a class="button primary" href="#experience">View experience</a><a class="button" href="{e(p['resume'])}" target="_blank" rel="noopener">View résumé</a></div>
     </div>
+    <aside class="impact-card" aria-labelledby="impact-title">
+      <h2 id="impact-title">Selected impact</h2>
+      <dl>
+        <div><dt>Automated PF payment success at Razorpay</dt><dd>99%</dd></div>
+        <div><dt>Employee-level transactions reconciled per month</dt><dd>100,000+</dd></div>
+        <div><dt>Daily loan eligibility requests at Kinara Capital</dt><dd>2,000+</dd></div>
+      </dl>
+    </aside>
   </section>
-
-  <aside class="focus-note" aria-label="How I build"><p>{e(p['focus'])}</p><span>{e(p['focus_description'])}</span></aside>
 
   <section id="experience" class="portfolio-section" aria-labelledby="experience-title">
     {section_heading('experience', 'Experience')}
