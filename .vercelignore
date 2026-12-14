@@ -5,3 +5,5 @@ evidence
 node_modules
 __pycache__
 *.log
+.next
+out

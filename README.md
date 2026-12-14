@@ -1,29 +1,15 @@
-# Raja Roy — Backend Software Engineer
+# Raja Roy · Portfolio
 
-A local portfolio personalized from Raja Roy's résumé. Preserves the reference's cream paper, sketch borders, pastel accents, local Nunito font, and compact layout.
+A Next.js portfolio with experience, technical skills, a downloadable résumé, and engineering case studies about Razorpay payment reliability and RoleOS.
 
-## Run
+## Local development
 
-```sh
-cd /home/eos/Development/portfolio-clone
-npm run dev
-```
+Run `npm ci` and `npm run dev`. Run `npm run build` to create the static export in `out/`.
 
-Open http://localhost:4173 or http://localhost:4173/#skills. No package installation is required. Python 3 serves the static files.
+Profile details are in `content/profile.json`. Case study content is in `content/case-studies.js`. The downloadable résumé is in `public/assets/`.
 
-## Edit
+## Production
 
-Update `content/profile.json`, then run `npm run build` and `npm run check`. Structural edits belong in `scripts/build.py`. Visual styles are in `dist/assets/site.css`; email copying, active navigation, and back-to-top behavior are in `dist/assets/app.js`. Experience disclosures use native HTML `details` and work without JavaScript.
+[Live portfolio](https://raja-roy-portfolio.vercel.app/) · [GitHub release branch](https://github.com/Rajaxroy/Portfolio-site/tree/raja-roy-portfolio)
 
-## Sources and limits
-
-- `dist/assets/Raja_Roy_Resume.pdf`: December 2026 résumé and source for the portfolio summary, experience, skills, and education. Both résumé buttons link to this file.
-- The December 2026 résumé supplies the RoleOS project details. The local RoleOS Git remote supplies its source link.
-
-Dates and metrics reflect the December 2026 résumé. No headshot, availability status, response-time promise, contribution counts, or personal articles were invented. An initials avatar replaces the reference portrait; `/notes/` redirects home.
-
-The résumé's phone number is not repeated on the page; it remains in the downloadable PDF. Production: https://raja-roy-portfolio.vercel.app. Source branch: https://github.com/Rajaxroy/Portfolio-site/tree/raja-roy-portfolio. Vercel deployments currently use direct source uploads; automatic Git deployments are not configured. External project and profile links use destinations supplied by the résumé or local project metadata.
-
-Checks cover JavaScript syntax, identity, assets, anchors, accessible heading references, and removal of the previous owner's content. The production page was checked at desktop and mobile viewport sizes with REA, including navigation, experience disclosures, email copying, and page errors. Local server sockets remain blocked in this session.
-
-REA observations and screenshots remain in `evidence/` for design provenance, outside the served `dist/` directory. They describe the reference author, not Raja Roy.
+The Vercel project uses the Next.js framework preset. GitHub pushes and Vercel deployments are separate release steps.
