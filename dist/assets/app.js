@@ -12,9 +12,9 @@ const copyButton = document.querySelector('[aria-label="Copy email address"]');
 copyButton?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copyButton.dataset.email);
-    copyButton.textContent = 'copied!';
+    copyButton.textContent = 'Copied!';
     announce('Email address copied');
-    setTimeout(() => { copyButton.textContent = 'copy'; }, 2200);
+    setTimeout(() => { copyButton.textContent = 'Copy'; }, 2200);
   } catch {
     const range = document.createRange();
     range.selectNodeContents(document.querySelector('.email-link'));
@@ -30,11 +30,12 @@ document.querySelector('[aria-label="Back to top"]')?.addEventListener('click', 
   document.querySelector('.brand').focus({preventScroll: true});
 });
 const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
-const sections = [...document.querySelectorAll('main section[id]')];
+const sections = [...document.querySelectorAll('main section[id]')].reverse();
 let scheduled = false;
 function updateNavigation() {
-  const threshold = innerWidth <= 700 ? 150 : 115;
-  const current = [...sections].reverse().find(section => section.getBoundingClientRect().top <= threshold);
+  const threshold = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 8;
+  const atPageEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+  const current = atPageEnd ? sections[0] : sections.find(section => section.getBoundingClientRect().top <= threshold);
   for (const link of navLinks) {
     if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
